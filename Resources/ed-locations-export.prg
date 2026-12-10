@@ -187,7 +187,8 @@ facility = substring(1,40,trim(patient_rec->patients [d1.seq]->facility,3)),
 department = substring(1,40,trim(patient_rec->patients [d1.seq]->loc[d2.seq].cur_unit,3)),
 room = substring(1,30,trim(patient_rec->patients [d1.seq]->loc[d2.seq].cur_loc,3)),
 bed = substring(1,30,trim(patient_rec->patients [d1.seq]->loc[d2.seq].cur_bed,3)),
-datetimeupdated = substring(1,20,patient_rec->patients [d1.seq]->loc[d2.seq].updt_dt_tm)
+datetimeupdated = substring(1,20,patient_rec->patients [d1.seq]->loc[d2.seq].updt_dt_tm) ,
+tracking_id = patient_rec->patients [d1.seq]->tracking_id
  
 from ( dummyt  d1  with  seq = value ( patient_rec->qual )),
 ( DUMMYT D2  WITH SEQ = 1)
