@@ -84,8 +84,11 @@ from ( tracking_checkin  t ),
 ( person  p )
  
  plan ( t
-Where (t.checkin_dt_tm between  cnvtdatetime (cnvtlookbehind("1,H",sysdate))
+; Lookback must cover the longest ED stay. Only location rows from the past hour
+; are exported (see the tracking_locator join below).
+Where (t.checkin_dt_tm between  cnvtdatetime (cnvtlookbehind("72,H",sysdate))
  and  cnvtdatetime (sysdate))
+; Replace with the code values (code set 16370) of your ED tracking groups.
  and (t.tracking_group_cd+0 in (18801814.00, 18801936.00)))
  
  and ( ti
@@ -115,7 +118,6 @@ head e.encntr_id
  
 call echo(build2("=================  t.tracking_id = ", t.tracking_id))
 call echo(build2("=================  ti.tracking_id = ", ti.tracking_id))
-call echo(build2("=================  p.name_full_formatted = ", p.name_full_formatted))
 call echo(build2("=================  e.encntr_id = ", e.encntr_id ))
  
  
@@ -151,6 +153,7 @@ tracking_locator tl;,
  PLAN  D
  
 join tl where tl.tracking_id = patient_rec->patients[d.seq].tracking_id
+ and tl.locator_create_date >= cnvtdatetime (cnvtlookbehind("1,H",sysdate))
 order by d.seq,tl.tracking_locator_id, tl.arrive_dt_tm,tl.depart_dt_tm
  
 head d.seq
